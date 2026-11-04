@@ -21,26 +21,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSREP | Know your machines are failing before they fail.</title>
-<meta name="description" content="Edge units that read the sensors already wired to your equipment and return one continuous machine state: nominal, degrading, or fault, with the input that drove it. Inference runs on the unit. Raw data never leaves your site.">
+<meta name="description" content="Units at each machine read the signals your equipment already produces and return one continuous machine state: nominal, degrading, or fault, with the input that drove it and whether the cause is the machine or the process. Inference runs on site. Raw data never leaves your site.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://osrep.ai/">
 <meta name="theme-color" content="#07090C">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osrep.ai/">
 <meta property="og:title" content="OSREP | Know your machines are failing before they fail.">
-<meta property="og:description" content="Edge units read the sensors already wired to your equipment and return one continuous machine state. Inference on the unit. No raw data leaves your site.">
+<meta property="og:description" content="Units read the signals your equipment already produces and return one continuous machine state, with the cause. Inference on site. No raw data leaves your site.">
 <meta property="og:image" content="https://osrep.ai/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="OSREP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OSREP | Know your machines are failing before they fail.">
-<meta name="twitter:description" content="Edge units read the sensors already wired to your equipment and return one continuous machine state. Inference on the unit. No raw data leaves your site.">
+<meta name="twitter:description" content="Units read the signals your equipment already produces and return one continuous machine state, with the cause. Inference on site. No raw data leaves your site.">
 <meta name="twitter:image" content="https://osrep.ai/og-image.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWMk8RxebdlbrxobH1IVdJTVlwrO9c3O1EgLsQYJrMiKWolJyEVFxQKDA8JCw8OEAoJCw4ICg4ICg0HCg0ICgoHCQ0ICQwHCQwGCQ4KCQMGBwoEBQkCBAYAAQQAAAMAAADcng9HAAABv0lEQVR42oWT65arIAyFAwGEBShyplW5yPu/5UTsae1c1vDD60dIdnZg+WPB9SXGdFxD/AUIuQa6lb2uPvwA+OLQ5Vuyg51aHb8BfneA1dcBBGdo2xjfAd8sQCu+SWGUEiDbGi7AfW4DKI5uuX0gN1rR85b9E4hrk8AQAUtI+SQEc7t/APdlo3/bNKX53xJvDUUnwLZwAvOGHOnvrecVimXGaC0AZA4HEOrAua3P0m8TGiIEuuE8Yi4oMM2vgpvUQLVgqx2gkFzJ5l+KFwuSG8WmtQNjQyWGPbw0Td5uSIDLkYCYLWi05dqhlEkvzY+P0FM0zOYrsPhquaHEewRKwQi5+7fGZ8d0r+w4wnGtsZQ3gMI+k1wdU4YdrV6ulQrRK4NDFwI4smEfLzlIKiL1ZkVPZWrNDZYXsE54BlggZkQUmrQ9d5AlA+2RnFS4dyA5BkopY/jQt9S91sM8Q3kYJpIovBPM7v6ehmNBb/XDUbG76T9RJHBqtKv+YtqRQoqTKGF3TDzs9vKkrw65EOrInFqJW/o6FyEXK5HcnoMnQ8/x22TFubQ2tUzC00j8OHrRz+sxLKmOvw7vg1z+AN7XJ637R1ck1glKAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"OSREP","legalName":"OSREP LLC","url":"https://osrep.ai","description":"Edge processing units for continuous machine state monitoring. On-unit inference, no raw data egress.","address":{"@type":"PostalAddress","addressLocality":"Baton Rouge","addressRegion":"LA","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"Organization","name":"OSREP","legalName":"OSREP LLC","url":"https://osrep.ai","description":"Edge units for continuous machine state monitoring. Inference on site, no raw data egress.","address":{"@type":"PostalAddress","addressLocality":"Baton Rouge","addressRegion":"LA","addressCountry":"US"}}
 </script>
 <style>
 /*
@@ -337,7 +337,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Know your machines are failing before they fail.</h1>
-      <p class="lede">OSREP builds edge units that mount at the asset, read the sensors already wired there, and return one continuous machine state: <strong>nominal, degrading, or fault</strong>, with the input that drove the change. Inference runs on the unit. Raw data never leaves your site.</p>
+      <p class="lede">OSREP units read the signals your equipment already produces and return one continuous machine state: <strong>nominal, degrading, or fault</strong>, with the input that drove the change. Inference runs on site. Raw data never leaves your site.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Request a site assessment</a>
         <a class="btn-ghost" href="#approach">How it works</a>
@@ -393,61 +393,68 @@
       <div class="steps">
         <div class="step">
           <p class="step-n">Step 1</p>
-          <h3>Mount the unit</h3>
-          <p>One unit at each monitoring point. It connects to whatever sensors are already wired there: vibration, acoustic, thermal, pressure, electrical. No rip and replace.</p>
+          <h3>A unit at each machine</h3>
+          <p>It reads the signals already there, from the machine's own sensors and monitoring outputs, and runs a first-pass state on the spot. No new sensors, no rip and replace.</p>
         </div>
         <div class="step">
           <p class="step-n">Step 2</p>
-          <h3>Learn on the unit</h3>
-          <p>A short commissioning window, on the hardware, at your site. The model starts from the physics of the equipment class instead of a blank slate, so this takes weeks, not a season of history. Nothing is transmitted while it learns.</p>
+          <h3>A site node for the whole fleet</h3>
+          <p>Units report to one site node over long-range radio. It combines their readings with plant-wide operating data and hosts your dashboard. It is the only part of the system that connects to your network. Commissioning takes weeks, not a season, because the model starts from the physics of the equipment class.</p>
         </div>
         <div class="step">
           <p class="step-n">Step 3</p>
-          <h3>Emit a state</h3>
-          <p>From then on the unit returns nominal, degrading, or fault, with confidence and time in state. When the state changes, it names the input that drove it.</p>
+          <h3>A state, with a cause</h3>
+          <p>Each machine returns nominal, degrading, or fault, with confidence and time in state. When the state changes, the system names the input that drove it, and whether the cause is the machine itself or the process feeding it.</p>
         </div>
       </div>
 
       <figure class="diagram">
         <svg viewBox="0 0 880 340" role="img" aria-labelledby="diag-title diag-desc">
-          <title id="diag-title">The OSREP pipeline</title>
-          <desc id="diag-desc">Five sensor inputs feed an edge unit. Inside the unit, the observed signal minus the expected signal for current conditions yields a residual, which is classified into a machine state. The example output shows a degrading state driven by acoustic input up 40 percent.</desc>
-          <text class="sv-t2" x="24" y="20">sensor inputs (signal + operating context)</text>
+          <title id="diag-title">The OSREP architecture</title>
+          <desc id="diag-desc">Three machine units each read local signals and produce a first-pass state. They report over long-range radio to a single site node, which combines their states with plant operating data, refines attribution across the fleet, and returns a machine state. The example output shows a degrading state driven by acoustic input up 40 percent, with the cause attributed to the machine rather than the process.</desc>
+          <text class="sv-t2" x="24" y="20">at each machine</text>
           <g>
-            <rect class="sv-box" x="24" y="34" width="170" height="38"/><text class="sv-t" x="38" y="58">vibration</text>
-            <rect class="sv-box" x="24" y="92" width="170" height="38"/><text class="sv-t" x="38" y="116">acoustic</text>
-            <rect class="sv-box" x="24" y="150" width="170" height="38"/><text class="sv-t" x="38" y="174">temperature</text>
-            <rect class="sv-box" x="24" y="208" width="170" height="38"/><text class="sv-t" x="38" y="232">pressure</text>
-            <rect class="sv-box" x="24" y="266" width="170" height="38"/><text class="sv-t" x="38" y="290">current</text>
+            <rect class="sv-unit" x="24" y="34" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="60">machine unit</text>
+            <text class="sv-t2" x="40" y="80">reads local signals</text>
+            <text class="sv-t2" x="40" y="96">first-pass state</text>
+            <rect class="sv-unit" x="24" y="134" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="160">machine unit</text>
+            <text class="sv-t2" x="40" y="180">reads local signals</text>
+            <text class="sv-t2" x="40" y="196">first-pass state</text>
+            <rect class="sv-unit" x="24" y="234" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="260">machine unit</text>
+            <text class="sv-t2" x="40" y="280">reads local signals</text>
+            <text class="sv-t2" x="40" y="296">first-pass state</text>
           </g>
-          <g>
-            <line class="sv-wire" x1="194" y1="53"  x2="300" y2="90"/>
-            <line class="sv-wire" x1="194" y1="111" x2="300" y2="130"/>
-            <line class="sv-wire" x1="194" y1="169" x2="300" y2="170"/>
-            <line class="sv-wire" x1="194" y1="227" x2="300" y2="210"/>
-            <line class="sv-wire" x1="194" y1="285" x2="300" y2="250"/>
+          <text class="sv-t2" x="236" y="20">long-range radio</text>
+          <g stroke-dasharray="4 4">
+            <line class="sv-wire" x1="224" y1="70"  x2="330" y2="110"/>
+            <line class="sv-wire" x1="224" y1="170" x2="330" y2="170"/>
+            <line class="sv-wire" x1="224" y1="270" x2="330" y2="230"/>
           </g>
-          <rect class="sv-unit" x="300" y="40" width="300" height="264"/>
-          <text class="sv-tb" x="450" y="66" text-anchor="middle">OSREP edge unit</text>
-          <rect class="sv-box" x="330" y="86" width="240" height="44"/>
-          <text class="sv-t" x="450" y="113" text-anchor="middle">observed signal</text>
-          <text class="sv-t" x="450" y="160" text-anchor="middle">minus</text>
-          <rect class="sv-box" x="330" y="176" width="240" height="60"/>
-          <text class="sv-t" x="450" y="200" text-anchor="middle">expected signal</text>
-          <text class="sv-t2" x="450" y="220" text-anchor="middle">for current conditions</text>
-          <text class="sv-t2" x="450" y="282" text-anchor="middle">all inference on the unit</text>
+          <rect class="sv-unit" x="330" y="40" width="270" height="264"/>
+          <text class="sv-tb" x="465" y="66" text-anchor="middle">OSREP site node</text>
+          <rect class="sv-box" x="355" y="86" width="220" height="44"/>
+          <text class="sv-t" x="465" y="113" text-anchor="middle">unit states</text>
+          <text class="sv-t" x="465" y="160" text-anchor="middle">plus</text>
+          <rect class="sv-box" x="355" y="176" width="220" height="60"/>
+          <text class="sv-t" x="465" y="200" text-anchor="middle">plant operating data</text>
+          <text class="sv-t2" x="465" y="220" text-anchor="middle">load, process, ambient</text>
+          <text class="sv-t2" x="465" y="276" text-anchor="middle">attribution across the fleet</text>
+          <text class="sv-t2" x="465" y="292" text-anchor="middle">hosts your dashboard</text>
           <line class="sv-res" x1="600" y1="170" x2="648" y2="170"/>
           <polyline class="sv-res" points="640,164 650,170 640,176"/>
-          <text class="sv-ts" x="624" y="156" text-anchor="middle">residual</text>
+          <text class="sv-ts" x="624" y="156" text-anchor="middle">cause</text>
           <text class="sv-t2" x="660" y="20">output</text>
           <text class="sv-t2" x="660" y="116">continuous machine state</text>
           <rect class="sv-warnbox" x="660" y="130" width="196" height="44" rx="2"/>
           <circle class="sv-dot" cx="682" cy="152" r="5"/>
           <text class="sv-warn" x="696" y="157">degrading</text>
           <text class="sv-t" x="660" y="200">driven by acoustic, up 40%</text>
-          <text class="sv-t2" x="660" y="222">temperature and vibration nominal</text>
+          <text class="sv-t2" x="660" y="222">cause: machine, not process</text>
         </svg>
-        <figcaption>The pipeline. The unit predicts what the signal should look like under the conditions the sensors report, subtracts that from what it observes, and classifies the remainder. A process change moves the prediction. A mechanical fault moves the residual.</figcaption>
+        <figcaption>Each unit predicts what its machine's signals should look like under current conditions and flags the remainder. The site node checks that against what the rest of the plant is doing, so a process change upstream doesn't get blamed on the machine.</figcaption>
       </figure>
     </div>
   </section>
@@ -456,17 +463,17 @@
     <div class="wrap">
       <div class="section-head">
         <h2>A state, not a stream.</h2>
-        <p class="lede">Raw data stays on the unit. What travels upstream is already an answer.</p>
+        <p class="lede">Raw data stays on site. What travels upstream is already an answer.</p>
       </div>
       <div class="pair">
         <div class="pair-item">
           <h3>Continuous machine state</h3>
-          <p>Every unit emits a rolling state with a confidence value and time in state. It drops into your existing SCADA, historian, or operations platform over the protocols already on site: Modbus, HART, OPC-UA, MQTT. If nothing changed, nothing needs you.</p>
+          <p>Every machine gets a rolling state with a confidence value and time in state, shown on a dashboard hosted on site. Connections to your SCADA, historian, or operations platform are scoped with you per site. If nothing changed, nothing needs you.</p>
         </div>
         <div class="pair-item">
           <h3>Attribution with every change</h3>
           <p>A state change arrives with the input that drove it and by how much. Cause, not just symptom.</p>
-          <p class="readout">degrading: acoustic up 40%, temperature nominal, vibration nominal. That reads as a bearing starting to go.</p>
+          <p class="readout">degrading: acoustic up 40%, temperature nominal, vibration nominal, upstream process steady. That reads as a bearing starting to go, not the process.</p>
         </div>
       </div>
     </div>
