@@ -20,27 +20,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OSREP | Know your machines are failing before they fail.</title>
-<meta name="description" content="Units at each machine read the signals your equipment already produces and return one continuous machine state: nominal, degrading, or fault, with the input that drove it and whether the cause is the machine or the process. Inference runs on site. Raw data never leaves your site.">
+<title>OSREP | Is it the weather, or is the machine failing?</title>
+<meta name="description" content="Orca attaches to industrial machines and reads the sensors already on them. One model separates weather and workload from machine health: how much energy each machine wastes, which machines are about to fail, and when to plan the repair. Inference on site.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://osrep.ai/">
 <meta name="theme-color" content="#07090C">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osrep.ai/">
-<meta property="og:title" content="OSREP | Know your machines are failing before they fail.">
-<meta property="og:description" content="Units read the signals your equipment already produces and return one continuous machine state, with the cause. Inference on site. No raw data leaves your site.">
+<meta property="og:title" content="OSREP | Is it the weather, or is the machine failing?">
+<meta property="og:description" content="One model for efficiency, fault detection, and predictive maintenance. Orca separates plant conditions from machine health, on the sensors you already have.">
 <meta property="og:image" content="https://osrep.ai/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="OSREP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OSREP | Know your machines are failing before they fail.">
-<meta name="twitter:description" content="Units read the signals your equipment already produces and return one continuous machine state, with the cause. Inference on site. No raw data leaves your site.">
+<meta name="twitter:title" content="OSREP | Is it the weather, or is the machine failing?">
+<meta name="twitter:description" content="One model for efficiency, fault detection, and predictive maintenance. Orca separates plant conditions from machine health, on the sensors you already have.">
 <meta name="twitter:image" content="https://osrep.ai/og-image.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWMk8RxebdlbrxobH1IVdJTVlwrO9c3O1EgLsQYJrMiKWolJyEVFxQKDA8JCw8OEAoJCw4ICg4ICg0HCg0ICgoHCQ0ICQwHCQwGCQ4KCQMGBwoEBQkCBAYAAQQAAAMAAADcng9HAAABv0lEQVR42oWT65arIAyFAwGEBShyplW5yPu/5UTsae1c1vDD60dIdnZg+WPB9SXGdFxD/AUIuQa6lb2uPvwA+OLQ5Vuyg51aHb8BfneA1dcBBGdo2xjfAd8sQCu+SWGUEiDbGi7AfW4DKI5uuX0gN1rR85b9E4hrk8AQAUtI+SQEc7t/APdlo3/bNKX53xJvDUUnwLZwAvOGHOnvrecVimXGaC0AZA4HEOrAua3P0m8TGiIEuuE8Yi4oMM2vgpvUQLVgqx2gkFzJ5l+KFwuSG8WmtQNjQyWGPbw0Td5uSIDLkYCYLWi05dqhlEkvzY+P0FM0zOYrsPhquaHEewRKwQi5+7fGZ8d0r+w4wnGtsZQ3gMI+k1wdU4YdrV6ulQrRK4NDFwI4smEfLzlIKiL1ZkVPZWrNDZYXsE54BlggZkQUmrQ9d5AlA+2RnFS4dyA5BkopY/jQt9S91sM8Q3kYJpIovBPM7v6ehmNBb/XDUbG76T9RJHBqtKv+YtqRQoqTKGF3TDzs9vKkrw65EOrInFqJW/o6FyEXK5HcnoMnQ8/x22TFubQ2tUzC00j8OHrRz+sxLKmOvw7vg1z+AN7XJ637R1ck1glKAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"OSREP","legalName":"OSREP LLC","url":"https://osrep.ai","description":"Edge units for continuous machine state monitoring. Inference on site, no raw data egress.","address":{"@type":"PostalAddress","addressLocality":"Baton Rouge","addressRegion":"LA","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"Organization","name":"OSREP","legalName":"OSREP LLC","url":"https://osrep.ai","description":"Orca: one model for industrial efficiency, fault detection, and predictive maintenance that separates plant conditions from machine health.","address":{"@type":"PostalAddress","addressLocality":"Baton Rouge","addressRegion":"LA","addressCountry":"US"}}
 </script>
 <style>
 /*
@@ -307,6 +307,41 @@
   .tab[aria-selected="true"]{color:var(--ink-1);border-block-end-color:var(--brand)}
   .panel[hidden]{display:none}
 }
+@layer components{
+  /* hero answers */
+  .answers{display:flex;gap:var(--s-2) var(--s-6);flex-wrap:wrap}
+  .answers a{font-size:var(--text-sm);font-weight:600;color:var(--ink-1);text-decoration:none;min-block-size:44px;display:inline-flex;align-items:center;border-block-end:1px solid var(--boundary-2);transition:border-color var(--t-fast),color var(--t-fast)}
+  .answers a:hover{color:var(--brand);border-color:var(--brand)}
+  /* stakes figures */
+  .pair-item .fig-label{font-size:var(--text-sm);color:var(--ink-3);margin-block-end:var(--s-2)}
+  .pair-item .fig{font-size:var(--text-2xl);font-weight:800;letter-spacing:var(--tracking-display);color:var(--ink-1);line-height:var(--leading-tight);margin-block-end:var(--s-2);font-variant-numeric:tabular-nums}
+  .pair-item .math{margin-block-start:var(--s-4);padding-block-start:var(--s-4);border-block-start:1px solid var(--boundary-1);font-size:var(--text-xs);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .source{margin-block-start:var(--s-6);font-size:var(--text-xs);color:var(--ink-3);max-inline-size:90ch}
+  #answers .readout{margin-block-start:var(--s-8);max-inline-size:72ch}
+  /* comparison */
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--boundary-1);background:var(--surface-1)}
+  .cmp{inline-size:100%;min-inline-size:640px;border-collapse:collapse;font-size:var(--text-sm)}
+  .cmp th,.cmp td{text-align:start;padding:var(--s-4);border-block-end:1px solid var(--boundary-1);vertical-align:top}
+  .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-block-end:none}
+  .cmp thead th{color:var(--ink-3);font-weight:600;border-block-end-color:var(--boundary-2)}
+  .cmp thead th:nth-child(2){color:var(--brand)}
+  .cmp tbody th{color:var(--ink-1);font-weight:400;inline-size:40%}
+  .cmp td{color:var(--ink-2)}
+  .cmp td.y{color:var(--ink-1);font-weight:600}
+  .cmp td.n{color:var(--signal-ink);font-weight:600}
+  /* roadmap */
+  .phases{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-block-start:var(--s-12);border-block-start:1px solid var(--boundary-2)}
+  @media (max-width:860px){.phases{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.phases{grid-template-columns:1fr}}
+  .phases li{padding:var(--s-6) var(--s-6) var(--s-6) 0;border-block-end:1px solid var(--boundary-1)}
+  .phases .phase-n{font-size:var(--text-xs);color:var(--ink-3);margin-block-end:var(--s-2)}
+  .phases li.now .phase-n{color:var(--brand)}
+  .phases h3{font-size:1.0625rem;margin-block-end:var(--s-2)}
+  .phases p{font-size:var(--text-sm);color:var(--ink-2)}
+  .contact-intro .alt-contact{margin-block-start:var(--s-4)}
+  /* founder without photo */
+  .initials{inline-size:200px;block-size:200px;border-radius:50%;background:var(--surface-2);border:1px solid var(--boundary-2);display:flex;align-items:center;justify-content:center;font-size:var(--text-2xl);font-weight:800;color:var(--brand);letter-spacing:var(--tracking-display)}
+}
 </style>
 </head>
 <body>
@@ -336,20 +371,19 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>Know your machines are failing before they fail.</h1>
-      <p class="lede">OSREP units read the signals your equipment already produces and return one continuous machine state: <strong>nominal, degrading, or fault</strong>, with the input that drove the change. Inference runs on site. Raw data never leaves your site.</p>
+      <h1>Is it the weather, or is the machine failing?</h1>
+      <p class="lede">Orca is a small box that attaches to industrial machines and reads the sensors already on them. One model separates plant conditions from machine health, so you see <strong>how much energy each machine wastes</strong> and <strong>which machines are about to fail</strong>. Inference runs on site. Raw data never leaves your site.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Request a site assessment</a>
         <a class="btn-ghost" href="#approach">How it works</a>
       </div>
       <div class="vocab">
-        <span class="vocab-caption">The complete output vocabulary:</span>
-        <span class="chipset">
-          <span class="chip chip-ok">nominal</span>
-          <span class="chip chip-warn">degrading</span>
-          <span class="chip chip-fault">fault</span>
+        <span class="vocab-caption">One model, three answers:</span>
+        <span class="answers">
+          <a href="#answers">Efficiency</a>
+          <a href="#answers">Fault detection</a>
+          <a href="#answers">Predictive maintenance</a>
         </span>
-        <span class="vocab-caption">If the state hasn't changed, there's nothing to do.</span>
       </div>
     </div>
   </section>
@@ -357,29 +391,77 @@
   <section class="section" id="problem">
     <div class="wrap">
       <div class="section-head">
-        <h2>A pressure swing and a failing bearing can look the same.</h2>
-        <p class="lede">Most monitoring treats normal as a fixed signature. It isn't. Normal moves with load, ambient temperature, and whatever the process is doing. A threshold set in January trips on a hot afternoon in August, the alarm says fault, and the machine is fine.</p>
+        <h2>Is it the hill, or is the engine failing?</h2>
+        <p class="lede">Your car's mileage drops going uphill into a headwind. A plant machine works harder on a hot day or at high throughput. In the data, both look like the machine going bad.</p>
       </div>
       <div class="ledger">
         <div class="ledger-row">
-          <h3>False alarms kill the tool</h3>
+          <h3>Alarms fire on hot days</h3>
           <div>
-            <p>Operations gives a monitoring device a few chances. After the third alert that turns out to be a process change, every alert gets ignored, including the real one. A system that can't tell process from mechanics ends up unplugged.</p>
+            <p>Most monitoring treats normal as a fixed signature. A threshold set in January trips on an August afternoon, the alarm says fault, and the machine is fine. After a few of those, operations ignores every alert, including the real one.</p>
           </div>
         </div>
         <div class="ledger-row">
-          <h3>Cloud models learn slowly, somewhere else</h3>
+          <h3>Real faults hide in normal swings</h3>
           <div>
-            <p>The usual fix is to ship waveforms offsite and let a model accumulate a season or more of history per asset. Your operating data lives behind a vendor's paywall while it learns, and stays there if you leave.</p>
+            <p>The opposite failure is quieter. Widen the thresholds to stop the false alarms and a slow mechanical drift disappears inside the daily swing of weather and load until it is expensive.</p>
           </div>
         </div>
         <div class="ledger-row">
-          <h3>The data already exists. The review doesn't.</h3>
+          <h3>Efficiency and maintenance are bought separately</h3>
           <div>
-            <p>Historians hold years of vibration, acoustic, and process data that nobody has time to read at fleet scale. The failures are usually in there, visible in hindsight. Hindsight is the expensive kind.</p>
+            <p>One tool watches fuel and throughput, another watches vibration. Neither separates the conditions from the machine, so both are noisy. Plants already have the sensors. Mostly they run pass/fail alarms.</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="stakes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What's at stake at one LNG plant.</h2>
+        <p class="lede">Both losses priced the same way: MMBtu times the Henry Hub gas price. We don't claim a savings percentage yet. Pilots measure it.</p>
+      </div>
+      <div class="pair">
+        <div class="pair-item">
+          <p class="fig-label">Efficiency</p>
+          <p class="fig">$0.9–1.9M</p>
+          <p>a year for every 1% less fuel burned</p>
+          <p class="math">1 Bcf/d × 7–15% burned × 1%<br>= 265,000–568,000 MMBtu × $3.37</p>
+        </div>
+        <div class="pair-item">
+          <p class="fig-label">Downtime</p>
+          <p class="fig">$146,000</p>
+          <p>for every hour the plant is offline</p>
+          <p class="math">1 Bcf/d ÷ 24 h<br>= 43,200 MMBtu × $3.37</p>
+        </div>
+      </div>
+      <p class="source">EIA: 7–15% of feed gas used for liquefaction; 1,037 Btu/cf. Henry Hub $3.37/MMBtu, 2026 average (EIA STEO, Nov 2026). Henry Hub is a conservative floor; LNG sells for more overseas.</p>
+    </div>
+  </section>
+
+  <section class="section" id="answers">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One model, three answers.</h2>
+        <p class="lede">Normal isn't a fixed signature. It is a function of operating context: weather, workload, and what the process is doing. Model that, and what's left over is the machine.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <h3>Efficiency</h3>
+          <div><p>The MMBtu each machine wastes, net of the weather and the load it was asked to carry.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Fault detection</h3>
+          <div><p>Which machine is drifting, caught early, with the input that drove the change and whether the cause is the machine or the process feeding it.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Predictive maintenance</h3>
+          <div><p>When to plan the repair, before it fails, so the work lands in a scheduled window instead of an outage.</p></div>
+        </div>
+      </div>
+      <p class="readout">First use case: condenser throughput at our LNG design partner, under MOU. Weather and workload change how hard the condensers work, which sets how much LNG the plant makes. Orca shows how much of today's lost output is conditions and which machine is drifting.</p>
     </div>
   </section>
 
@@ -387,45 +469,45 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Model normal as a function of conditions. What's left is mechanical.</h2>
-        <p class="lede">An OSREP unit doesn't learn one baseline. It learns what the signal should look like given the operating context the other sensors report, then subtracts that prediction from what it observes. The residual is, by construction, the mechanical component. A process swing moves the prediction. A failing bearing moves the residual. The unit tells them apart because it never mixes them.</p>
+        <p class="lede">Orca doesn't learn one baseline. It learns what each signal should look like given current conditions, then treats the remainder as the machine. A process change moves the prediction. A failing bearing moves the remainder.</p>
       </div>
 
       <div class="steps">
         <div class="step">
           <p class="step-n">Step 1</p>
-          <h3>A unit at each machine</h3>
-          <p>It reads the signals already there, from the machine's own sensors and monitoring outputs, and runs a first-pass state on the spot. No new sensors, no rip and replace.</p>
+          <h3>A box on each process system</h3>
+          <p>It reads the sensors already installed on the machine and runs a first-pass result on the spot. No new sensors, no rip and replace. Pilot boxes run on plant power or a rechargeable battery.</p>
         </div>
         <div class="step">
           <p class="step-n">Step 2</p>
           <h3>A site node for the whole fleet</h3>
-          <p>Units report to one site node over long-range radio. It combines their readings with plant-wide operating data and hosts your dashboard. It is the only part of the system that connects to your network. Commissioning takes weeks, not a season, because the model starts from the physics of the equipment class.</p>
+          <p>Boxes report to one site node over long-range radio. It combines their readings with plant operating data and hosts your dashboard. It is the only part of the system that connects to your network. Commissioning takes weeks, not a season, because the model starts from the physics of the equipment.</p>
         </div>
         <div class="step">
           <p class="step-n">Step 3</p>
-          <h3>A state, with a cause</h3>
-          <p>Each machine returns nominal, degrading, or fault, with confidence and time in state. When the state changes, the system names the input that drove it, and whether the cause is the machine itself or the process feeding it.</p>
+          <h3>An answer, with a cause</h3>
+          <p>Each machine returns nominal, degrading, or fault, with confidence and time in state, plus the energy it is wasting in MMBtu. When the state changes, Orca names the input that drove it and whether the cause is the machine or the conditions.</p>
         </div>
       </div>
 
       <figure class="diagram">
         <svg viewBox="0 0 880 340" role="img" aria-labelledby="diag-title diag-desc">
-          <title id="diag-title">The OSREP architecture</title>
-          <desc id="diag-desc">Three machine units each read local signals and produce a first-pass state. They report over long-range radio to a single site node, which combines their states with plant operating data, refines attribution across the fleet, and returns a machine state. The example output shows a degrading state driven by acoustic input up 40 percent, with the cause attributed to the machine rather than the process.</desc>
+          <title id="diag-title">The Orca architecture</title>
+          <desc id="diag-desc">Three Orca boxes each read the sensors already on their machine and produce a first-pass result. They report over long-range radio to a single site node, which combines them with plant operating data such as weather, load, and process. The output for each machine is a state, the energy it wastes, and the cause. Example: degrading, cause is the machine, not the weather.</desc>
           <text class="sv-t2" x="24" y="20">at each machine</text>
           <g>
             <rect class="sv-unit" x="24" y="34" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="60">machine unit</text>
-            <text class="sv-t2" x="40" y="80">reads local signals</text>
-            <text class="sv-t2" x="40" y="96">first-pass state</text>
+            <text class="sv-tb" x="40" y="60">Orca box</text>
+            <text class="sv-t2" x="40" y="80">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="96">first-pass result</text>
             <rect class="sv-unit" x="24" y="134" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="160">machine unit</text>
-            <text class="sv-t2" x="40" y="180">reads local signals</text>
-            <text class="sv-t2" x="40" y="196">first-pass state</text>
+            <text class="sv-tb" x="40" y="160">Orca box</text>
+            <text class="sv-t2" x="40" y="180">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="196">first-pass result</text>
             <rect class="sv-unit" x="24" y="234" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="260">machine unit</text>
-            <text class="sv-t2" x="40" y="280">reads local signals</text>
-            <text class="sv-t2" x="40" y="296">first-pass state</text>
+            <text class="sv-tb" x="40" y="260">Orca box</text>
+            <text class="sv-t2" x="40" y="280">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="296">first-pass result</text>
           </g>
           <text class="sv-t2" x="236" y="20">long-range radio</text>
           <g stroke-dasharray="4 4">
@@ -434,48 +516,52 @@
             <line class="sv-wire" x1="224" y1="270" x2="330" y2="230"/>
           </g>
           <rect class="sv-unit" x="330" y="40" width="270" height="264"/>
-          <text class="sv-tb" x="465" y="66" text-anchor="middle">OSREP site node</text>
+          <text class="sv-tb" x="465" y="66" text-anchor="middle">site node</text>
           <rect class="sv-box" x="355" y="86" width="220" height="44"/>
-          <text class="sv-t" x="465" y="113" text-anchor="middle">unit states</text>
+          <text class="sv-t" x="465" y="113" text-anchor="middle">machine results</text>
           <text class="sv-t" x="465" y="160" text-anchor="middle">plus</text>
           <rect class="sv-box" x="355" y="176" width="220" height="60"/>
-          <text class="sv-t" x="465" y="200" text-anchor="middle">plant operating data</text>
-          <text class="sv-t2" x="465" y="220" text-anchor="middle">load, process, ambient</text>
+          <text class="sv-t" x="465" y="200" text-anchor="middle">plant conditions</text>
+          <text class="sv-t2" x="465" y="220" text-anchor="middle">weather, load, process</text>
           <text class="sv-t2" x="465" y="276" text-anchor="middle">attribution across the fleet</text>
           <text class="sv-t2" x="465" y="292" text-anchor="middle">hosts your dashboard</text>
           <line class="sv-res" x1="600" y1="170" x2="648" y2="170"/>
           <polyline class="sv-res" points="640,164 650,170 640,176"/>
           <text class="sv-ts" x="624" y="156" text-anchor="middle">cause</text>
-          <text class="sv-t2" x="660" y="20">output</text>
-          <text class="sv-t2" x="660" y="116">continuous machine state</text>
+          <text class="sv-t2" x="660" y="20">output, per machine</text>
+          <text class="sv-t2" x="660" y="116">example</text>
           <rect class="sv-warnbox" x="660" y="130" width="196" height="44" rx="2"/>
           <circle class="sv-dot" cx="682" cy="152" r="5"/>
           <text class="sv-warn" x="696" y="157">degrading</text>
-          <text class="sv-t" x="660" y="200">driven by acoustic, up 40%</text>
-          <text class="sv-t2" x="660" y="222">cause: machine, not process</text>
+          <text class="sv-t" x="660" y="200">energy wasted, in MMBtu</text>
+          <text class="sv-t2" x="660" y="222">cause: machine, not weather</text>
         </svg>
-        <figcaption>Each unit predicts what its machine's signals should look like under current conditions and flags the remainder. The site node checks that against what the rest of the plant is doing, so a process change upstream doesn't get blamed on the machine.</figcaption>
+        <figcaption>Each box predicts what its machine's signals should look like under current conditions and flags the remainder. The site node checks that against the rest of the plant, so a hot day or an upstream process change doesn't get blamed on the machine.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="returns">
+  <section class="section" id="compare">
     <div class="wrap">
       <div class="section-head">
-        <h2>A state, not a stream.</h2>
-        <p class="lede">Raw data stays on site. What travels upstream is already an answer.</p>
+        <h2>Where Orca differs, and where it doesn't yet.</h2>
+        <p class="lede">Plants already pay for condition monitoring. What's missing is separating conditions from faults, and doing efficiency and machine health in one model.</p>
       </div>
-      <div class="pair">
-        <div class="pair-item">
-          <h3>Continuous machine state</h3>
-          <p>Every machine gets a rolling state with a confidence value and time in state, shown on a dashboard hosted on site. Connections to your SCADA, historian, or operations platform are scoped with you per site. If nothing changed, nothing needs you.</p>
-        </div>
-        <div class="pair-item">
-          <h3>Attribution with every change</h3>
-          <p>A state change arrives with the input that drove it and by how much. Cause, not just symptom.</p>
-          <p class="readout">degrading: acoustic up 40%, temperature nominal, vibration nominal, upstream process steady. That reads as a bearing starting to go, not the process.</p>
-        </div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Capability</span></th><th scope="col">Orca</th><th scope="col">Vibration monitoring vendors</th><th scope="col">Enterprise platforms</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tells weather and workload apart from faults</th><td class="y">Yes</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Efficiency and machine health in one model</th><td class="y">Yes</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Fault detection and predictive maintenance</th><td class="y">Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Runs on sensors already installed</th><td class="y">Yes</td><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Certified for hazardous areas</th><td class="n">Not yet</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="source">OSREP assessment from public product information, Nov 2026. Orca's answers reflect its design; pilots validate them.</p>
     </div>
   </section>
 
@@ -488,21 +574,27 @@
       <dl class="status-rows">
         <div class="status-row">
           <dt>Hardware</dt>
-          <dd><strong>Prototype built.</strong> On-unit inference is in active development on the bench in Baton Rouge. We are not shipping production units yet.</dd>
+          <dd><strong>Working prototype.</strong> Built and running on the bench in Baton Rouge. We are not shipping production units yet.</dd>
+        </div>
+        <div class="status-row">
+          <dt>Partners</dt>
+          <dd><strong>Two design partners under MOU:</strong> a large LNG plant and an agricultural products manufacturer. Three pilots waitlisted.</dd>
         </div>
         <div class="status-row">
           <dt>Certification</dt>
-          <dd><strong>Not yet rated for Class I, Division 1 or 2 areas.</strong> That scopes current work to non-classified balance-of-plant and remote ancillary assets. Hazardous-area certification is on the roadmap, and we know it gates most classified facilities.</dd>
-        </div>
-        <div class="status-row">
-          <dt>Early partners</dt>
-          <dd><strong>Recruiting now, in two shapes.</strong> A data engagement that starts from a historical export out of your historian, so the model proves itself on your assets before any hardware ships. Or a small on-site deployment at non-classified monitoring points. Both start with the form below.</dd>
+          <dd><strong>Not yet rated for Class I, Division 1 or 2 areas.</strong> That scopes current work to non-classified balance-of-plant and remote ancillary assets. We know certification gates most classified facilities.</dd>
         </div>
         <div class="status-row">
           <dt>Company</dt>
-          <dd><strong>OSREP LLC,</strong> founded 2025, Baton Rouge, Louisiana. <a href="#team">Meet the team</a>.</dd>
+          <dd><strong>OSREP LLC,</strong> founded 2025, Baton Rouge, Louisiana. Pre-revenue. <a href="#team">Meet the team</a>.</dd>
         </div>
       </dl>
+      <ol class="phases" aria-label="Roadmap">
+        <li class="now"><p class="phase-n">Now</p><h3>Prove it</h3><p>Separate conditions from faults on partner data, in MMBtu.</p></li>
+        <li><p class="phase-n">Next</p><h3>Paid pilots</h3><p>Operations accepts the false-alarm rate. First paid contract.</p></li>
+        <li><p class="phase-n">Then</p><h3>Certify</h3><p>Class I Div 1/2, ATEX/IECEx.</p></li>
+        <li><p class="phase-n">Later</p><h3>Scale</h3><p>Channel partners and a custom board.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -511,8 +603,9 @@
       <div class="contact-grid">
         <div class="contact-intro">
           <h2>Tell us what you're monitoring.</h2>
-          <p>We'll reply with a short, specific assessment: whether OSREP fits your assets, what a deployment looks like at your site, and which of your existing sensors we'd work with.</p>
+          <p>We'll reply with a short, specific assessment: whether Orca fits your machines, what a pilot looks like at your site, and which of your existing sensors we'd read.</p>
           <p class="promise"><strong>What you'll get back.</strong> A reply from the founding team within two business days. No sequence, no list, no follow-up cadence.</p>
+          <p class="alt-contact">Or email <a href="mailto:team@osrep.ai">team@osrep.ai</a>.</p>
         </div>
         <form class="cform" id="cform" action="https://formspree.io/f/mgorpzll" method="POST">
           <div class="hp" aria-hidden="true">
@@ -538,34 +631,33 @@
             <label for="f-industry">Industry <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span></label>
             <select id="f-industry" name="industry" required aria-describedby="err-industry">
               <option value="" disabled selected>Select one</option>
-              <option>Oil and gas, upstream</option>
-              <option>Oil and gas, midstream and pipelines</option>
-              <option>Water and wastewater</option>
-              <option>Wind and renewables</option>
-              <option>Power generation</option>
-              <option>Heavy manufacturing</option>
+              <option>LNG and gas processing</option>
+              <option>Refining</option>
               <option>Chemicals and process</option>
-              <option>Mining</option>
-              <option>Civil infrastructure</option>
+              <option>Agricultural products and food processing</option>
+              <option>Oil and gas, midstream and pipelines</option>
+              <option>Power generation</option>
+              <option>Water and wastewater</option>
+              <option>Pulp, paper, and heavy manufacturing</option>
               <option>Other</option>
             </select>
             <p class="field-err" id="err-industry" hidden>Select an industry.</p>
           </div>
           <div class="field">
-            <label for="f-asset">Asset type <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span></label>
+            <label for="f-asset">Equipment <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span></label>
             <select id="f-asset" name="asset_type" required aria-describedby="err-asset">
               <option value="" disabled selected>Select one</option>
-              <option>Rotating equipment (pumps, motors, compressors)</option>
-              <option>Reciprocating equipment</option>
-              <option>Process equipment (valves, exchangers, separators)</option>
-              <option>Structural and civil</option>
+              <option>Heat rejection (condensers, cooling towers, air coolers)</option>
+              <option>Compressors</option>
+              <option>Pumps and motors</option>
+              <option>Process equipment (exchangers, separators, valves)</option>
               <option>Mixed, fleet-wide</option>
               <option>Other</option>
             </select>
-            <p class="field-err" id="err-asset" hidden>Select an asset type.</p>
+            <p class="field-err" id="err-asset" hidden>Select the equipment.</p>
           </div>
           <div class="field">
-            <label for="f-points">Monitoring points <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span></label>
+            <label for="f-points">Machines to monitor <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span></label>
             <select id="f-points" name="points" required aria-describedby="err-points">
               <option value="" disabled selected>Select one</option>
               <option>1 to 10</option>
@@ -581,14 +673,14 @@
             <select id="f-timeline" name="timeline">
               <option value="" disabled selected>Select one</option>
               <option>Evaluating, no timeline yet</option>
-              <option>Piloting in the next 3 months</option>
-              <option>Piloting this year</option>
+              <option>Pilot in the next 3 months</option>
+              <option>Pilot this year</option>
               <option>Active RFP or procurement</option>
             </select>
           </div>
           <div class="field field-full">
-            <label for="f-what">What are you monitoring, and which failure modes matter most?</label>
-            <textarea id="f-what" name="what" placeholder="Equipment, sensors already wired, failures you want to catch."></textarea>
+            <label for="f-what">What are you trying to answer: wasted energy, failing machines, or both?</label>
+            <textarea id="f-what" name="what" placeholder="Equipment, sensors already installed, failures or losses you want to catch."></textarea>
           </div>
           <div class="form-foot">
             <p class="form-hint" id="form-hint">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisk</span> are required.</p>
@@ -598,7 +690,7 @@
             <strong>Request received.</strong> Someone from the founding team will reply within two business days.
           </div>
           <div class="form-fail" id="form-fail" role="alert" hidden>
-            <strong>The request didn't send.</strong> Try again, or email us and we'll pick it up there.
+            <strong>The request didn't send.</strong> Try again, or email <a href="mailto:team@osrep.ai">team@osrep.ai</a> and we'll pick it up there.
           </div>
         </form>
       </div>
@@ -610,8 +702,8 @@
   <section class="page-top">
     <div class="wrap">
       <div class="section-head">
-        <h1>Who you'd be working with.</h1>
-        <p class="lede">Two founders build and sell the product, with a third on cybersecurity and nine industry and academic consultants behind them.</p>
+        <h1>Built next door to the plants we serve.</h1>
+        <p class="lede">Three founders in Baton Rouge, inside the Gulf Coast plant corridor. With Jackson Adams (chief of staff), Everett Wainright (engineering), and nine industry and academic advisors.</p>
       </div>
       <div class="team">
       <div class="founder">
@@ -619,9 +711,18 @@
         <div>
           <h3>Garrett Wainright</h3>
           <p class="role">Chief executive, co-founder</p>
-          <p>Runs the commercial side and sets product direction: customer and data-partner conversations, and what the unit has to prove at a site before anyone buys it. Reads every request that comes through this page.</p>
-          <p>Economics degree from LSU, now a master's in computer science there, and a Dean's AI Fellow in the College of Engineering. Before OSREP he led a student engineering team on a rail yard tracking automation project for Shell and built product prototypes at Pellerin Technology.</p>
+          <p>Runs the commercial side and sets product direction: customer and design-partner conversations, and what Orca has to prove at a site before anyone buys it. Reads every request that comes through this page.</p>
+          <p>Economics degree from LSU with a focus on energy, now a master's in computer science there working on edge AI, and a Dean's AI Fellow in the College of Engineering. Before OSREP he led an AI project team at Shell on rail yard tracking automation and built product prototypes at Pellerin Technology.</p>
           <p><a href="https://www.linkedin.com/in/garrett-wainright-01abb6214" rel="me">Garrett on LinkedIn</a></p>
+        </div>
+      </div>
+      <div class="founder">
+        <div class="initials" role="img" aria-label="Jace May">JM</div>
+        <div>
+          <h3>Jace May</h3>
+          <p class="role">Co-founder, information systems lead</p>
+          <p>Owns cybersecurity and change management: how Orca sits on a plant network without becoming a risk, and how a new tool earns its place with operations.</p>
+          <p>Cybersecurity degree from LSU.</p>
         </div>
       </div>
       <div class="founder">
@@ -629,8 +730,8 @@
         <div>
           <h3>Andres Borer</h3>
           <p class="role">Co-founder, embedded systems lead</p>
-          <p>Builds the Orca unit: firmware, sensor interfaces, and the protocol layer that moves a machine state off the hardware and into your plant systems.</p>
-          <p>Honors computer engineering at LSU. Before OSREP he wrote embedded networking firmware for marine displays at Controles Nacionales in Panama. On LSU's rocketry team he fuses IMU and barometer data to hold a clean state estimate under heavy vibration, the same problem a sensor on a running pump has.</p>
+          <p>Builds the Orca box: firmware, sensor interfaces, and the protocol layer that moves a result off the hardware and into your plant systems.</p>
+          <p>Honors computer engineering at LSU. He has built edge AI models for drones, interned monitoring continuous processes at an international firm, and wrote embedded networking firmware at Controles Nacionales in Panama. On LSU's rocketry team he fuses IMU and barometer data to hold a clean state estimate under heavy vibration, the same problem a sensor on a running pump has.</p>
         </div>
       </div>
       </div>
@@ -639,7 +740,7 @@
 
   <section class="section">
     <div class="wrap next">
-      <p>Want to know whether OSREP fits your assets?</p>
+      <p>Want to know whether Orca fits your machines?</p>
       <a class="btn" href="#contact">Request a site assessment</a>
     </div>
   </section>
@@ -648,7 +749,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>OSREP LLC © 2026. Baton Rouge, Louisiana.</p>
+    <p>OSREP LLC © 2026. Baton Rouge, Louisiana. <a href="mailto:team@osrep.ai">team@osrep.ai</a></p>
     <p><a href="#contact">Request a site assessment</a> · <a href="#top">Back to top</a></p>
   </div>
 </footer>
