@@ -46,6 +46,9 @@ The look is dark, instrument-panel, engineering-grade: monospace type, hairline 
 - No customer names or logos without written permission. No invented metrics, testimonials, or "trusted by" strips.
 - One primary CTA wording everywhere: "Request a site assessment".
 
+**Structure**
+- The home page is a landing page: big headlines, two or three sentences per section, one link onward. Detail lives on the other pages (How it works, Why Orca, Where we stand, Team), which are hash routes inside the one index.html.
+
 **Accessibility**
 - Skip link, landmarks, correct heading order, visible `:focus-visible` (2px signal outline, 3px offset), 44px minimum targets, real labels, forms that work with JS off.
 

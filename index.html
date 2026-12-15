@@ -6,12 +6,12 @@
   Optional: upload og-image.png to the repo root for the link preview
   card; the meta tags already point at it.
 
-  Tabs: a tab bar under the header switches between panels
-  (#panel-home "Overview", #panel-team "Our team"). Links anywhere on
-  the page open the right tab before scrolling. osrep.ai/#team opens
-  the team tab directly. With JS off, both panels show in order.
-  To add a tab: add a <button class="tab" role="tab"> to the tab bar
-  and a matching <div class="panel" role="tabpanel"> inside <main>.
+  Pages: the header nav switches between hash-routed pages, each a
+  <div class="panel" data-route> inside <main>: #home (landing),
+  #how-it-works, #why-orca, #status, #team. Links to any id inside a
+  page open that page first, and each page has a shareable URL
+  (osrep.ai/#why-orca). With JS off, every page shows in order.
+  To add a page: add a panel with a new id and a link in .site-nav.
 
   Formspree endpoint unchanged (f/mgorpzll). Finish domain verification
   for hello@osrep.ai in the Formspree dashboard.
@@ -337,6 +337,17 @@
   /* founder without photo */
   .initials{inline-size:200px;block-size:200px;border-radius:50%;background:var(--surface-2);border:1px solid var(--boundary-2);display:flex;align-items:center;justify-content:center;font-size:var(--text-2xl);font-weight:800;color:var(--brand);letter-spacing:var(--tracking-display)}
 }
+  /* landing */
+  .panel:focus{outline:none}
+  .big h2{color:var(--ink-1);font-size:var(--text-2xl);font-weight:800;max-inline-size:20ch;margin-block-end:var(--s-6)}
+  .big .lede{color:var(--ink-2);font-size:var(--text-lg);line-height:1.55;max-inline-size:56ch}
+  .figs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8);border-block-start:1px solid var(--boundary-2);padding-block-start:var(--s-8)}
+  @media (max-width:860px){.figs{grid-template-columns:1fr}}
+  .figs .fig{font-size:var(--text-hero);font-weight:800;letter-spacing:var(--tracking-display);line-height:var(--leading-tight);color:var(--ink-1);font-variant-numeric:tabular-nums;margin-block-end:var(--s-3)}
+  .figs p{color:var(--ink-2);max-inline-size:36ch}
+  .more{margin-block-start:var(--s-8);font-size:var(--text-sm);font-weight:600}
+  .more a{display:inline-flex;align-items:center;min-block-size:44px}
+  .section-flush{padding-block-start:0;border-block-start:none}
 </style>
 </head>
 <body>
@@ -344,12 +355,12 @@
 
 <header class="site-head" id="top">
   <div class="wrap">
-    <a class="wordmark" href="/"><img src="data:image/webp;base64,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" alt="OSREP home" width="153" height="36"></a>
+    <a class="wordmark" href="#home"><img src="data:image/webp;base64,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" alt="OSREP home" width="153" height="36"></a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#problem">The problem</a>
-      <a href="#approach">How it works</a>
-      <a href="#why-now">Why now</a>
-      <a href="#status">Where this stands</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#why-orca">Why Orca</a>
+      <a href="#status">Where we stand</a>
+      <a href="#team">Team</a>
     </nav>
     <a class="head-cta" href="#contact">Request a site assessment</a>
   </div>
@@ -373,270 +384,72 @@
 })();
 </script>
 
-<div class="tabbar">
-  <div class="wrap tabs" role="tablist" aria-label="Site sections">
-    <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">Overview</button>
-    <button class="tab" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false" tabindex="-1">Our team</button>
-  </div>
-</div>
 
 <main id="main">
-<div class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
-
+<div class="panel" id="home" data-route aria-labelledby="h-home" tabindex="-1">
   <section class="hero">
     <div class="wrap">
-      <h1>Neuromorphic edge AI that models your whole plant.</h1>
-      <p class="lede">Orca runs a spiking neural network on a neuromorphic processor at each process, reading the sensors the plant already has. It links those processes into one model of the plant and tells you <strong>how efficient each process should be under today's conditions</strong>, how far it falls short, and <strong>whether the gap is the weather, an upstream process, or a machine starting to fail</strong>. Inference runs on site. Plant data stays on site.</p>
+      <h1 id="h-home">Neuromorphic edge AI that models your whole plant.</h1>
+      <p class="lede">Orca tells you whether lost efficiency is <strong>the weather, an upstream process, or a machine starting to fail</strong>. On the sensors you already have.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Request a site assessment</a>
-        <a class="btn-ghost" href="#approach">How it works</a>
-      </div>
-      <div class="vocab">
-        <span class="vocab-caption">One model, three answers:</span>
-        <span class="answers">
-          <a href="#answers">Efficiency</a>
-          <a href="#answers">Fault detection</a>
-          <a href="#answers">Predictive maintenance</a>
-        </span>
+        <a class="btn-ghost" href="#how-it-works">How it works</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="problem">
+  <section class="section big">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Is it the hill, or is the engine failing?</h2>
-        <p class="lede">Your car's mileage drops going uphill into a headwind. A condenser runs hot on a summer afternoon. Nothing tells operators how much of the loss is the weather, how much comes from the process feeding it, and how much is the machine itself degrading.</p>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row">
-          <h3>Monitoring is machine by machine</h3>
-          <div>
-            <p>A plant is a chain of processes that pull each other up or down. Today's tools watch each machine on its own and alarm in isolation, so a problem upstream shows up as noise downstream.</p>
-          </div>
-        </div>
-        <div class="ledger-row">
-          <h3>Alarms can't explain causes</h3>
-          <div>
-            <p>Edge compute is common in plants, but most of it runs pass/fail thresholds. A pump that vibrates more on a hot day looks the same as a pump with a failing bearing. After a few false trips, operations ignores every alert, including the real one.</p>
-          </div>
-        </div>
-        <div class="ledger-row">
-          <h3>Efficiency and machine health are sold separately</h3>
-          <div>
-            <p>Process optimization software and machine health systems are separate products with separate models. Nobody connects a drop in efficiency to its physical cause.</p>
-          </div>
-        </div>
-      </div>
+      <h2>Is it the hill, or is the engine failing?</h2>
+      <p class="lede">Your car's mileage drops going uphill into a headwind. A condenser runs hot on a summer afternoon. Plants can't tell how much of the loss is conditions and how much is the machine. Orca can.</p>
     </div>
   </section>
 
-  <section class="section" id="stakes">
+  <section class="section big">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Efficiency and downtime cost one LNG plant about the same.</h2>
-        <p class="lede">Both priced the same way, in MMBtu at the Henry Hub gas price, for a plant shipping 1 Bcf/d. Orca goes after both from the same model.</p>
-      </div>
-      <div class="pair">
-        <div class="pair-item">
-          <p class="fig-label">Efficiency</p>
+      <h2>Two losses. One model.</h2>
+      <div class="figs">
+        <div>
           <p class="fig">$1.4M</p>
-          <p>a year for every 1% of liquefaction fuel recovered</p>
-          <p class="math">1 Bcf/d × 11% burned × 1% × 365 d<br>= 416,000 MMBtu × $3.37</p>
+          <p>a year for every 1% of liquefaction fuel recovered at a 1 Bcf/d LNG plant.</p>
         </div>
-        <div class="pair-item">
-          <p class="fig-label">Downtime</p>
+        <div>
           <p class="fig">$146,000</p>
-          <p>for every unplanned hour offline, about $3.5M a day</p>
-          <p class="math">1 Bcf/d ÷ 24 h<br>= 43,200 MMBtu × $3.37</p>
+          <p>for every unplanned hour that plant is offline.</p>
         </div>
       </div>
-      <p class="readout">Catching a failing machine before it trips the process is worth as much as a year of efficiency gains.</p>
-      <p class="source">EIA: 7–15% of feed gas used for liquefaction; 11% is the midpoint. 1,037 Btu/cf. Henry Hub $3.37/MMBtu, 2026 average (EIA STEO). Henry Hub is a conservative floor; LNG sells for more overseas.</p>
+      <p class="more"><a href="#why-orca">See the math and why now</a></p>
     </div>
   </section>
 
-  <section class="section" id="answers">
+  <section class="section big">
     <div class="wrap">
-      <div class="section-head">
-        <h2>One model, three answers.</h2>
-        <p class="lede">Orca models each process as its own system, learning the efficiency it should reach given the weather, its operating state, and what it receives from upstream. It links those models into one model of the plant. What the conditions don't explain is the machine.</p>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row">
-          <h3>Efficiency</h3>
-          <div><p>The efficiency current conditions allow, for each process and for the plant, and the gap between that and actual performance in MMBtu.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>Fault detection</h3>
-          <div><p>Where the gap starts: conditions, an upstream process, or the process itself. Leftover behavior that points to a mechanical fault is flagged early.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>Predictive maintenance</h3>
-          <div><p>When to plan the repair, before it fails, so the work lands in a scheduled window instead of an outage.</p></div>
-        </div>
-      </div>
-      <p class="readout">First use case, under MOU with an LNG design partner: process efficiency of compressor cooling as the weather changes. Orca shows how much of today's lost output is conditions and which machine is drifting.</p>
-    </div>
-  </section>
-
-  <section class="section" id="approach">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Model normal as a function of conditions. What's left is mechanical.</h2>
-        <p class="lede">Orca doesn't learn one baseline. It learns what each signal should look like given current conditions and upstream processes, then treats the remainder as the machine. A process change moves the prediction. A failing bearing moves the remainder.</p>
-      </div>
-
+      <h2>One model. Three answers.</h2>
       <div class="steps">
         <div class="step">
-          <p class="step-n">Step 1</p>
-          <h3>An Orca node on each process</h3>
-          <p>It reads the sensors the equipment maker already installed, through the plant's SCADA lines. No new sensor wiring. The node runs a spiking neural network on a neuromorphic processor, a chip that computes only when a signal arrives instead of on every clock cycle. It watches the process continuously and reasons about it at the machine, with no server, no GPU, and no constant stream of data leaving the plant.</p>
+          <h3>Efficiency</h3>
+          <p>What each process should achieve under today's conditions, and the gap in MMBtu.</p>
         </div>
         <div class="step">
-          <p class="step-n">Step 2</p>
-          <h3>A fleet captain for the whole site</h3>
-          <p>Nodes send only events and likely causes over long-range LoRaWAN radio to one fleet captain per site. The captain compares states across the fleet to separate a site-wide process cause from a single-machine fault, and hosts your dashboard locally. Commissioning takes weeks, not seasons, because each model starts from a physics prior for heat-rejection equipment.</p>
+          <h3>Fault detection</h3>
+          <p>Where the gap starts: the weather, an upstream process, or the machine.</p>
         </div>
         <div class="step">
-          <p class="step-n">Step 3</p>
-          <h3>An answer, with a cause</h3>
-          <p>Each process returns nominal, degrading, or fault, with confidence and time in state, plus the energy it is losing in MMBtu. When the state changes, Orca names the input that drove it and whether the cause is the conditions, an upstream process, or the machine.</p>
+          <h3>Predictive maintenance</h3>
+          <p>When to plan the repair, so it lands in a scheduled window instead of an outage.</p>
         </div>
       </div>
-
-      <figure class="diagram">
-        <svg viewBox="0 0 880 340" role="img" aria-labelledby="diag-title diag-desc">
-          <title id="diag-title">The Orca architecture</title>
-          <desc id="diag-desc">Three Orca nodes each read the sensors already on their process and run a spiking neural network on a neuromorphic processor. They report events over long-range radio to a single fleet captain, which combines them with plant operating data such as weather, load, and process. The output for each machine is a state, the energy it wastes, and the cause. Example: degrading, cause is the machine, not the weather.</desc>
-          <text class="sv-t2" x="24" y="20">at each process</text>
-          <g>
-            <rect class="sv-unit" x="24" y="34" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="60">Orca node</text>
-            <text class="sv-t2" x="40" y="80">reads installed sensors</text>
-            <text class="sv-t2" x="40" y="96">spiking neural net</text>
-            <rect class="sv-unit" x="24" y="134" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="160">Orca node</text>
-            <text class="sv-t2" x="40" y="180">reads installed sensors</text>
-            <text class="sv-t2" x="40" y="196">spiking neural net</text>
-            <rect class="sv-unit" x="24" y="234" width="200" height="72"/>
-            <text class="sv-tb" x="40" y="260">Orca node</text>
-            <text class="sv-t2" x="40" y="280">reads installed sensors</text>
-            <text class="sv-t2" x="40" y="296">spiking neural net</text>
-          </g>
-          <text class="sv-t2" x="236" y="20">LoRaWAN, events only</text>
-          <g stroke-dasharray="4 4">
-            <line class="sv-wire" x1="224" y1="70"  x2="330" y2="110"/>
-            <line class="sv-wire" x1="224" y1="170" x2="330" y2="170"/>
-            <line class="sv-wire" x1="224" y1="270" x2="330" y2="230"/>
-          </g>
-          <rect class="sv-unit" x="330" y="40" width="270" height="264"/>
-          <text class="sv-tb" x="465" y="66" text-anchor="middle">fleet captain</text>
-          <rect class="sv-box" x="355" y="86" width="220" height="44"/>
-          <text class="sv-t" x="465" y="113" text-anchor="middle">process events</text>
-          <text class="sv-t" x="465" y="160" text-anchor="middle">plus</text>
-          <rect class="sv-box" x="355" y="176" width="220" height="60"/>
-          <text class="sv-t" x="465" y="200" text-anchor="middle">plant conditions</text>
-          <text class="sv-t2" x="465" y="220" text-anchor="middle">weather, load, process</text>
-          <text class="sv-t2" x="465" y="276" text-anchor="middle">attribution across the fleet</text>
-          <text class="sv-t2" x="465" y="292" text-anchor="middle">hosts your dashboard</text>
-          <line class="sv-res" x1="600" y1="170" x2="648" y2="170"/>
-          <polyline class="sv-res" points="640,164 650,170 640,176"/>
-          <text class="sv-ts" x="624" y="156" text-anchor="middle">cause</text>
-          <text class="sv-t2" x="660" y="20">output, per process</text>
-          <text class="sv-t2" x="660" y="116">example</text>
-          <rect class="sv-warnbox" x="660" y="130" width="196" height="44" rx="2"/>
-          <circle class="sv-dot" cx="682" cy="152" r="5"/>
-          <text class="sv-warn" x="696" y="157">degrading</text>
-          <text class="sv-t" x="660" y="200">energy wasted, in MMBtu</text>
-          <text class="sv-t2" x="660" y="222">cause: machine, not weather</text>
-        </svg>
-        <figcaption>Each node predicts what its process's signals should look like under current conditions and flags the remainder. The fleet captain checks that against the rest of the plant, so a hot day or an upstream process change doesn't get blamed on the machine.</figcaption>
-      </figure>
+      <p class="more"><a href="#how-it-works">How Orca works</a></p>
     </div>
   </section>
 
-  <section class="section" id="why-now">
+  <section class="section big">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Orca was not buildable until recently.</h2>
-        <p class="lede">Three things changed at once: the hardware, the research, and the demand.</p>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row">
-          <h3>Neuromorphic hardware became buyable</h3>
-          <div><p>For years neuromorphic chips existed only in research labs. BrainChip's Akida AKD1000 reached full commercial availability in 2022 and can be ordered one board at a time. Our prototype is built on it. Custom low-power boards, then custom neuromorphic silicon, are on our roadmap.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>The research matured</h3>
-          <div><p>Spiking neural network methods have moved from lab papers to toolchains that train and deploy real models, mature enough for us to build and publish on.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>LNG demand is here</h3>
-          <div><p>U.S. LNG exports grew 23% year over year in the first half of 2026, with another 4.0 Bcf/d under construction. Those plants already carry the sensors, and mostly use them for pass/fail alarms.</p></div>
-        </div>
-      </div>
-      <p class="source">BrainChip, Jan 2022. EIA Today in Energy, 2026.</p>
+      <h2>Intelligence at the machine. Data stays on site.</h2>
+      <p class="lede">Each Orca node runs a spiking neural network on a neuromorphic processor. It computes only when a signal arrives, so it reasons at the machine with no server, no GPU, and no stream of plant data leaving the site.</p>
+      <p class="more"><a href="#status">Where this stands today</a></p>
     </div>
   </section>
-
-  <section class="section" id="compare">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Plants already buy part of the answer.</h2>
-        <p class="lede">Three kinds of companies sell into the plants we serve. Each solves part of the problem.</p>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row">
-          <h3>Machine health companies</h3>
-          <div><p>Vendors such as Augury, Tractian, and Emerson AMS sell their own wireless sensors and watch each machine for faults. Plants pay for this category. But each machine is treated alone, so a hot afternoon and a failing bearing look the same.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>Industrial platforms</h3>
-          <div><p>GE Vernova, Honeywell, Siemens, and SKF sell broad monitoring portfolios. Machine health and optimization are separate modules that need long integrations and heavy compute.</p></div>
-        </div>
-        <div class="ledger-row">
-          <h3>Process optimization software</h3>
-          <div><p>AspenTech and AVEVA model the process, but not the physical condition of the machines running it. They can't say when lost efficiency is really a machine starting to fail.</p></div>
-        </div>
-      </div>
-      <p class="readout"><strong>Where Orca fits.</strong> Orca models the plant as connected processes and gets efficiency and machine health from the same model, so it can tell operators whether a loss comes from conditions, an upstream process, or a failing machine. It does that on neuromorphic hardware at the machine, on sensors already installed. Systems built around cloud servers and their own sensors can't easily copy that.</p>
-    </div>
-  </section>
-
-  <section class="section" id="status">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Where this stands, plainly.</h2>
-        <p class="lede">Early-stage hardware companies usually hide this section. We'd rather you read it here than discover it on the first call.</p>
-      </div>
-      <dl class="status-rows">
-        <div class="status-row">
-          <dt>Hardware</dt>
-          <dd><strong>Working prototype</strong> built on BrainChip Akida AKD1000 neuromorphic processors with an STM32 host. Deploying the spiking neural network on it is under way. We are not shipping production units yet.</dd>
-        </div>
-        <div class="status-row">
-          <dt>Partners</dt>
-          <dd><strong>Two design partners under MOU:</strong> a large Gulf Coast LNG plant and an agricultural products manufacturer. A third MOU is in drafting, and three pilots are waitlisted. No paying customers yet.</dd>
-        </div>
-        <div class="status-row">
-          <dt>Installation</dt>
-          <dd><strong>Outside the hazardous area.</strong> Orca nodes connect to the plant's SCADA lines outside classified areas and read signals the plant's own certified sensors already send. That lets Orca cover processes anywhere in the plant.</dd>
-        </div>
-        <div class="status-row">
-          <dt>Company</dt>
-          <dd><strong>OSREP LLC,</strong> formed October 2026 in Baton Rouge, Louisiana. The team was working on this problem well before that. Incubated at LSU Innovation Park. Pre-revenue. <a href="#team">Meet the team</a>.</dd>
-        </div>
-      </dl>
-      <ol class="phases" aria-label="Roadmap">
-        <li class="now"><p class="phase-n">Q1 2027</p><h3>Prove it on real data</h3><p>Separate condition-driven loss from mechanical faults on historical plant data.</p></li>
-        <li><p class="phase-n">Q2–Q3 2027</p><h3>Paid pilots</h3><p>Convert design partners to paid pilots. Pass criterion: the false-alarm rate.</p></li>
-        <li><p class="phase-n">Q4 2027</p><h3>First subscriptions</h3><p>Annual subscriptions, with measured efficiency gains per process.</p></li>
-        <li><p class="phase-n">2028 on</p><h3>Scale the hardware</h3><p>A custom low-power board, then custom neuromorphic silicon.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="section" id="contact">
     <div class="wrap">
       <div class="contact-grid">
@@ -735,13 +548,286 @@
       </div>
     </div>
   </section>
-
 </div>
-<div class="panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team"><span id="team"></span>
+<div class="panel" id="how-it-works" data-route aria-labelledby="h-how" tabindex="-1">
   <section class="page-top">
     <div class="wrap">
       <div class="section-head">
-        <h1>Built next door to the plants we serve.</h1>
+        <h1 id="h-how">Model normal as a function of conditions. What's left is mechanical.</h1>
+        <p class="lede">Orca learns what each process should look like under today's weather, operating state, and upstream inputs. What the conditions don't explain is the machine. A process change moves the prediction. A failing bearing moves the remainder.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three gaps keep plants from seeing the cause.</h2>
+        <p class="lede">Plants already carry the sensors. What they lack is a way to tell conditions, upstream processes, and failing machines apart.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <h3>Monitoring is machine by machine</h3>
+          <div>
+            <p>A plant is a chain of processes that pull each other up or down. Today's tools watch each machine on its own and alarm in isolation, so a problem upstream shows up as noise downstream.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <h3>Alarms can't explain causes</h3>
+          <div>
+            <p>Edge compute is common in plants, but most of it runs pass/fail thresholds. A pump that vibrates more on a hot day looks the same as a pump with a failing bearing. After a few false trips, operations ignores every alert, including the real one.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <h3>Efficiency and machine health are sold separately</h3>
+          <div>
+            <p>Process optimization software and machine health systems are separate products with separate models. Nobody connects a drop in efficiency to its physical cause.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One model, three answers.</h2>
+        <p class="lede">Orca models each process as its own system, learning the efficiency it should reach given the weather, its operating state, and what it receives from upstream. It links those models into one model of the plant. What the conditions don't explain is the machine.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <h3>Efficiency</h3>
+          <div><p>The efficiency current conditions allow, for each process and for the plant, and the gap between that and actual performance in MMBtu.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Fault detection</h3>
+          <div><p>Where the gap starts: conditions, an upstream process, or the process itself. Leftover behavior that points to a mechanical fault is flagged early.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Predictive maintenance</h3>
+          <div><p>When to plan the repair, before it fails, so the work lands in a scheduled window instead of an outage.</p></div>
+        </div>
+      </div>
+      <p class="readout">First use case, under MOU with an LNG design partner: process efficiency of compressor cooling as the weather changes. Orca shows how much of today's lost output is conditions and which machine is drifting.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From sensor to answer in three steps.</h2>
+        <p class="lede">A node at each process, one fleet captain per site, and an answer with a cause.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <p class="step-n">Step 1</p>
+          <h3>An Orca node on each process</h3>
+          <p>It reads the sensors the equipment maker already installed, through the plant's SCADA lines. No new sensor wiring. The node runs a spiking neural network on a neuromorphic processor, a chip that computes only when a signal arrives instead of on every clock cycle. It watches the process continuously and reasons about it at the machine, with no server, no GPU, and no constant stream of data leaving the plant.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">Step 2</p>
+          <h3>A fleet captain for the whole site</h3>
+          <p>Nodes send only events and likely causes over long-range LoRaWAN radio to one fleet captain per site. The captain compares states across the fleet to separate a site-wide process cause from a single-machine fault, and hosts your dashboard locally. Commissioning takes weeks, not seasons, because each model starts from a physics prior for heat-rejection equipment.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">Step 3</p>
+          <h3>An answer, with a cause</h3>
+          <p>Each process returns nominal, degrading, or fault, with confidence and time in state, plus the energy it is losing in MMBtu. When the state changes, Orca names the input that drove it and whether the cause is the conditions, an upstream process, or the machine.</p>
+        </div>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 880 340" role="img" aria-labelledby="diag-title diag-desc">
+          <title id="diag-title">The Orca architecture</title>
+          <desc id="diag-desc">Three Orca nodes each read the sensors already on their process and run a spiking neural network on a neuromorphic processor. They report events over long-range radio to a single fleet captain, which combines them with plant operating data such as weather, load, and process. The output for each machine is a state, the energy it wastes, and the cause. Example: degrading, cause is the machine, not the weather.</desc>
+          <text class="sv-t2" x="24" y="20">at each process</text>
+          <g>
+            <rect class="sv-unit" x="24" y="34" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="60">Orca node</text>
+            <text class="sv-t2" x="40" y="80">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="96">spiking neural net</text>
+            <rect class="sv-unit" x="24" y="134" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="160">Orca node</text>
+            <text class="sv-t2" x="40" y="180">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="196">spiking neural net</text>
+            <rect class="sv-unit" x="24" y="234" width="200" height="72"/>
+            <text class="sv-tb" x="40" y="260">Orca node</text>
+            <text class="sv-t2" x="40" y="280">reads installed sensors</text>
+            <text class="sv-t2" x="40" y="296">spiking neural net</text>
+          </g>
+          <text class="sv-t2" x="236" y="20">LoRaWAN, events only</text>
+          <g stroke-dasharray="4 4">
+            <line class="sv-wire" x1="224" y1="70"  x2="330" y2="110"/>
+            <line class="sv-wire" x1="224" y1="170" x2="330" y2="170"/>
+            <line class="sv-wire" x1="224" y1="270" x2="330" y2="230"/>
+          </g>
+          <rect class="sv-unit" x="330" y="40" width="270" height="264"/>
+          <text class="sv-tb" x="465" y="66" text-anchor="middle">fleet captain</text>
+          <rect class="sv-box" x="355" y="86" width="220" height="44"/>
+          <text class="sv-t" x="465" y="113" text-anchor="middle">process events</text>
+          <text class="sv-t" x="465" y="160" text-anchor="middle">plus</text>
+          <rect class="sv-box" x="355" y="176" width="220" height="60"/>
+          <text class="sv-t" x="465" y="200" text-anchor="middle">plant conditions</text>
+          <text class="sv-t2" x="465" y="220" text-anchor="middle">weather, load, process</text>
+          <text class="sv-t2" x="465" y="276" text-anchor="middle">attribution across the fleet</text>
+          <text class="sv-t2" x="465" y="292" text-anchor="middle">hosts your dashboard</text>
+          <line class="sv-res" x1="600" y1="170" x2="648" y2="170"/>
+          <polyline class="sv-res" points="640,164 650,170 640,176"/>
+          <text class="sv-ts" x="624" y="156" text-anchor="middle">cause</text>
+          <text class="sv-t2" x="660" y="20">output, per process</text>
+          <text class="sv-t2" x="660" y="116">example</text>
+          <rect class="sv-warnbox" x="660" y="130" width="196" height="44" rx="2"/>
+          <circle class="sv-dot" cx="682" cy="152" r="5"/>
+          <text class="sv-warn" x="696" y="157">degrading</text>
+          <text class="sv-t" x="660" y="200">energy wasted, in MMBtu</text>
+          <text class="sv-t2" x="660" y="222">cause: machine, not weather</text>
+        </svg>
+        <figcaption>Each node predicts what its process's signals should look like under current conditions and flags the remainder. The fleet captain checks that against the rest of the plant, so a hot day or an upstream process change doesn't get blamed on the machine.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap next">
+      <p>Want to know whether Orca fits your processes?</p>
+      <a class="btn" href="#contact">Request a site assessment</a>
+    </div>
+  </section>
+</div>
+<div class="panel" id="why-orca" data-route aria-labelledby="h-why" tabindex="-1">
+  <section class="page-top">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="h-why">Why Orca, and why now.</h1>
+        <p class="lede">Efficiency and downtime cost a plant about the same. Neuromorphic hardware and spiking neural network research only recently made it possible to go after both at the machine.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Efficiency and downtime cost one LNG plant about the same.</h2>
+        <p class="lede">Both priced the same way, in MMBtu at the Henry Hub gas price, for a plant shipping 1 Bcf/d. Orca goes after both from the same model.</p>
+      </div>
+      <div class="pair">
+        <div class="pair-item">
+          <p class="fig-label">Efficiency</p>
+          <p class="fig">$1.4M</p>
+          <p>a year for every 1% of liquefaction fuel recovered</p>
+          <p class="math">1 Bcf/d × 11% burned × 1% × 365 d<br>= 416,000 MMBtu × $3.37</p>
+        </div>
+        <div class="pair-item">
+          <p class="fig-label">Downtime</p>
+          <p class="fig">$146,000</p>
+          <p>for every unplanned hour offline, about $3.5M a day</p>
+          <p class="math">1 Bcf/d ÷ 24 h<br>= 43,200 MMBtu × $3.37</p>
+        </div>
+      </div>
+      <p class="readout">Catching a failing machine before it trips the process is worth as much as a year of efficiency gains.</p>
+      <p class="source">EIA: 7–15% of feed gas used for liquefaction; 11% is the midpoint. 1,037 Btu/cf. Henry Hub $3.37/MMBtu, 2026 average (EIA STEO). Henry Hub is a conservative floor; LNG sells for more overseas.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Orca was not buildable until recently.</h2>
+        <p class="lede">Three things changed at once: the hardware, the research, and the demand.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <h3>Neuromorphic hardware became buyable</h3>
+          <div><p>For years neuromorphic chips existed only in research labs. BrainChip's Akida AKD1000 reached full commercial availability in 2022 and can be ordered one board at a time. Our prototype is built on it. Custom low-power boards, then custom neuromorphic silicon, are on our roadmap.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>The research matured</h3>
+          <div><p>Spiking neural network methods have moved from lab papers to toolchains that train and deploy real models, mature enough for us to build and publish on.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>LNG demand is here</h3>
+          <div><p>U.S. LNG exports grew 23% year over year in the first half of 2026, with another 4.0 Bcf/d under construction. Those plants already carry the sensors, and mostly use them for pass/fail alarms.</p></div>
+        </div>
+      </div>
+      <p class="source">BrainChip, Jan 2022. EIA Today in Energy, 2026.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Plants already buy part of the answer.</h2>
+        <p class="lede">Three kinds of companies sell into the plants we serve. Each solves part of the problem.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <h3>Machine health companies</h3>
+          <div><p>Vendors such as Augury, Tractian, and Emerson AMS sell their own wireless sensors and watch each machine for faults. Plants pay for this category. But each machine is treated alone, so a hot afternoon and a failing bearing look the same.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Industrial platforms</h3>
+          <div><p>GE Vernova, Honeywell, Siemens, and SKF sell broad monitoring portfolios. Machine health and optimization are separate modules that need long integrations and heavy compute.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Process optimization software</h3>
+          <div><p>AspenTech and AVEVA model the process, but not the physical condition of the machines running it. They can't say when lost efficiency is really a machine starting to fail.</p></div>
+        </div>
+      </div>
+      <p class="readout"><strong>Where Orca fits.</strong> Orca models the plant as connected processes and gets efficiency and machine health from the same model, so it can tell operators whether a loss comes from conditions, an upstream process, or a failing machine. It does that on neuromorphic hardware at the machine, on sensors already installed. Systems built around cloud servers and their own sensors can't easily copy that.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap next">
+      <p>Want to see what Orca would find at your plant?</p>
+      <a class="btn" href="#contact">Request a site assessment</a>
+    </div>
+  </section>
+</div>
+<div class="panel" id="status" data-route aria-labelledby="h-stand" tabindex="-1">
+  <section class="page-top">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="h-stand">Where this stands, plainly.</h1>
+        <p class="lede">Early-stage hardware companies usually hide this page. We'd rather you read it here than discover it on the first call.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-flush">
+    <div class="wrap">
+            <dl class="status-rows">
+        <div class="status-row">
+          <dt>Hardware</dt>
+          <dd><strong>Working prototype</strong> built on BrainChip Akida AKD1000 neuromorphic processors with an STM32 host. Deploying the spiking neural network on it is under way. We are not shipping production units yet.</dd>
+        </div>
+        <div class="status-row">
+          <dt>Partners</dt>
+          <dd><strong>Two design partners under MOU:</strong> a large Gulf Coast LNG plant and an agricultural products manufacturer. A third MOU is in drafting, and three pilots are waitlisted. No paying customers yet.</dd>
+        </div>
+        <div class="status-row">
+          <dt>Installation</dt>
+          <dd><strong>Outside the hazardous area.</strong> Orca nodes connect to the plant's SCADA lines outside classified areas and read signals the plant's own certified sensors already send. That lets Orca cover processes anywhere in the plant.</dd>
+        </div>
+        <div class="status-row">
+          <dt>Company</dt>
+          <dd><strong>OSREP LLC,</strong> formed October 2026 in Baton Rouge, Louisiana. The team was working on this problem well before that. Incubated at LSU Innovation Park. Pre-revenue. <a href="#team">Meet the team</a>.</dd>
+        </div>
+      </dl>
+      <ol class="phases" aria-label="Roadmap">
+        <li class="now"><p class="phase-n">Q1 2027</p><h3>Prove it on real data</h3><p>Separate condition-driven loss from mechanical faults on historical plant data.</p></li>
+        <li><p class="phase-n">Q2–Q3 2027</p><h3>Paid pilots</h3><p>Convert design partners to paid pilots. Pass criterion: the false-alarm rate.</p></li>
+        <li><p class="phase-n">Q4 2027</p><h3>First subscriptions</h3><p>Annual subscriptions, with measured efficiency gains per process.</p></li>
+        <li><p class="phase-n">2028 on</p><h3>Scale the hardware</h3><p>A custom low-power board, then custom neuromorphic silicon.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap next">
+      <p>Want to be one of the first sites?</p>
+      <a class="btn" href="#contact">Request a site assessment</a>
+    </div>
+  </section>
+</div>
+<div class="panel" id="team" data-route aria-labelledby="h-team" tabindex="-1">  <section class="page-top" aria-labelledby="h-team">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="h-team">Built next door to the plants we serve.</h1>
         <p class="lede">Four founders in Baton Rouge, inside the Gulf Coast plant corridor. With Everett Wainright (engineering) and nine industry and academic advisors.</p>
       </div>
       <div class="team">
@@ -786,6 +872,7 @@
     </div>
   </section>
 
+
   <section class="section">
     <div class="wrap next">
       <p>Want to know whether Orca fits your machines?</p>
@@ -805,31 +892,33 @@
 <script>
 (function(){
   'use strict';
-  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
-  function show(i,focus){
-    tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on;});
-    if(focus)tabs[i].focus();
+  // Hash routes: each .panel[data-route] is a page (#home, #how-it-works,
+  // #why-orca, #status, #team). Links to an id inside a page open that page
+  // and scroll to it. With JS off, every page shows in order.
+  var panels=[].slice.call(document.querySelectorAll('.panel[data-route]'));
+  var links=[].slice.call(document.querySelectorAll('.site-nav a'));
+  function panelOf(id){
+    var el=id&&document.getElementById(id);if(!el)return null;
+    for(var j=0;j<panels.length;j++){if(panels[j].contains(el))return {p:panels[j],el:el};}
+    return null;
   }
-  function panelOf(el){for(var j=0;j<panels.length;j++){if(panels[j].contains(el))return j;}return -1;}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){show(i);window.scrollTo(0,0);});
-    t.addEventListener('keydown',function(e){
-      var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
-      if(k){e.preventDefault();show((i+k+tabs.length)%tabs.length,true);}
-    });
-  });
-  // in-page links (nav, "Meet the team", CTAs) open the right tab first
+  function go(id,focus){
+    var hit=panelOf(id)||{p:panels[0],el:panels[0]};
+    panels.forEach(function(p){p.hidden=p!==hit.p;});
+    links.forEach(function(a){if(a.getAttribute('href')==='#'+hit.p.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(hit.el===hit.p){window.scrollTo(0,0);if(focus)hit.p.focus({preventScroll:true});}
+    else{hit.el.scrollIntoView();}
+  }
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1);
-    if(id==='team'){e.preventDefault();show(1);window.scrollTo(0,0);return;}
-    var el=id&&document.getElementById(id);if(!el)return;
-    var j=panelOf(el);if(j<0)return;
-    e.preventDefault();show(j);el.scrollIntoView();
+    if(id==='main'||id==='top'||!panelOf(id))return;
+    e.preventDefault();
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    go(id,true);
   });
-  var start=location.hash.slice(1);
-  show(start==='team'?1:0);
+  window.addEventListener('popstate',function(){go(location.hash.slice(1));});
+  go(location.hash.slice(1));
 })();
 (function(){
   'use strict';
