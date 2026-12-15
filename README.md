@@ -38,7 +38,10 @@ The look is dark, instrument-panel, engineering-grade: monospace type, hairline 
 - Plain, specific, engineer to engineer. Claims must be true today.
 - Headlines are full sentences that make a claim, not slogans.
 - Machine states are always **nominal, degrading, fault**.
-- Never describe the chip as "neuromorphic computing" on the site.
+- Lead with neuromorphic edge compute: a spiking neural network on a neuromorphic processor at each process.
+- Never call Orca a "small box", "box", or anything similar. Hardware units are Orca nodes; the site hub is the fleet captain.
+- Savings are single, sourced numbers, not ranges. Weight downtime prevention equally with efficiency.
+- No pricing on the site. No partner names (non-publicity agreements).
 - No em dashes, no hype words ("seamless", "cutting-edge", "AI-powered").
 - No customer names or logos without written permission. No invented metrics, testimonials, or "trusted by" strips.
 - One primary CTA wording everywhere: "Request a site assessment".
