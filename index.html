@@ -358,6 +358,7 @@
   .verdict{font-size:var(--text-2xl);font-weight:800;letter-spacing:var(--tracking-display);line-height:var(--leading-tight);color:var(--ink-1)}
   .verdict-fault{color:var(--signal-ink)}
   .verdict-sub{font-size:var(--text-sm);color:var(--ink-1);margin-block:var(--s-2) var(--s-6)}
+  .uses{margin-block-start:var(--s-12)}
   .more{margin-block-start:var(--s-8);font-size:var(--text-sm);font-weight:600}
   .more a{display:inline-flex;align-items:center;min-block-size:44px}
   .section-flush{padding-block-start:0;border-block-start:none}
@@ -443,9 +444,26 @@
 
   <section class="section story">
     <div class="wrap">
-      <h2>Orca is built to tell the difference. So crews fix real faults, not false alarms.</h2>
-      <p class="lede">In a plant, speed is only one condition. Orca takes out the weather, the operating state, and what upstream processes send, for every process it watches, using the sensors already installed. What's left is the machine.</p>
-      <p class="lede">The same model shows how efficient each process should be under today's conditions and how far it falls short. One model for efficiency, fault detection, and predictive maintenance.</p>
+      <h2>Telling the two apart is where everything else starts.</h2>
+      <p class="lede">In a plant, speed is only one condition. Orca takes out the weather, the operating state, and what upstream processes send, for every process it watches, using the sensors already installed. Once the conditions are accounted for, one model does four jobs.</p>
+      <div class="ledger uses">
+        <div class="ledger-row">
+          <h3>Fewer false alarms</h3>
+          <div><p>A machine that is only working harder stops setting off alarms, so operations keeps trusting the ones that do.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>True fault detection</h3>
+          <div><p>What the conditions can't explain is the machine. Orca flags it early and says whether the cause is the machine, an upstream process, or the conditions.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Predictive maintenance</h3>
+          <div><p>Orca tracks how fast that leftover signal grows, so the repair can be planned into a scheduled window instead of an outage.</p></div>
+        </div>
+        <div class="ledger-row">
+          <h3>Efficiency recommendations</h3>
+          <div><p>Orca models each process and the chain of processes that feed it, like process cooling, and shows the efficiency today's conditions allow, how far each process falls short, and where to recover it.</p></div>
+        </div>
+      </div>
       <p class="more"><a href="#how-it-works">How Orca works</a></p>
     </div>
   </section>
