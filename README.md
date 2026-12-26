@@ -47,7 +47,7 @@ The look is dark, instrument-panel, engineering-grade: monospace type, hairline 
 - One primary CTA wording everywhere: "Request a site assessment".
 
 **Structure**
-- The home page is a landing page: big headlines, two or three sentences per section, one link onward. Detail lives on the other pages (How it works, Why Orca, Where we stand, Team), which are hash routes inside the one index.html.
+- The home page tells one story, like the Orca story video: two bearings, same alarm, take the speed out, "Process." vs "Machine." Plain full sentences, one idea per section, real data charts (Univ. of Ottawa bearings, CC BY 4.0, credit required; label the speed fit as not Orca output). Big words alone are not enough; every headline gets a sentence that explains it. Detail lives on the other pages (How it works, Why Orca, Where we stand, Team), which are hash routes inside the one index.html.
 
 **Accessibility**
 - Skip link, landmarks, correct heading order, visible `:focus-visible` (2px signal outline, 3px offset), 44px minimum targets, real labels, forms that work with JS off.
